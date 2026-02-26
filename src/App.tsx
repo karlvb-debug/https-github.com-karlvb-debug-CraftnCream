@@ -24,6 +24,33 @@ export default function App() {
 
   return (
     <div className="min-h-screen relative font-sans text-espresso bg-cream">
+      {/* Header / Navbar */}
+      <header className="absolute top-0 left-0 right-0 z-50 px-6 py-6 flex justify-between items-center max-w-7xl mx-auto w-full">
+        <div className="flex items-center gap-3 text-espresso font-bold text-2xl md:text-3xl tracking-tight">
+          <div className="w-12 h-12 md:w-16 md:h-16 bg-white rounded-full p-1 shadow-sm border border-espresso/5 flex items-center justify-center overflow-hidden">
+            {/* When you have the logo.png file, place it in the public folder */}
+            <img src="/logo.png" alt="Craft & Cream Logo" className="w-full h-full object-contain" onError={(e) => {
+              e.currentTarget.style.display = 'none';
+              e.currentTarget.parentElement!.innerHTML = '<div class="text-teal"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette w-8 h-8"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.32 2.26-.88.56-.56.74-1.34.74-2.12 0-1.1-.9-2-2-2-1.1 0-2-.9-2-2V8c0-3.3 2.7-6 6-6 1.1 0 2 .9 2 2v1.2c0 .8.6 1.3 1.3 1.3.8 0 1.2-.5 1.2-1.2V8c0-3.3-2.7-6-6-6z"/></svg></div>';
+            }} />
+          </div>
+          <span className="hidden sm:inline">Craft & Cream</span>
+        </div>
+        
+        {/* Future Navigation Links */}
+        <nav className="hidden md:flex items-center gap-8 text-espresso/80 font-medium">
+          <a href="#" className="hover:text-teal transition-colors">The Studio</a>
+          <a href="#" className="hover:text-teal transition-colors">The Cafe</a>
+          <a href="#" className="hover:text-teal transition-colors">Parties</a>
+          <button 
+            onClick={scrollToForm}
+            className="bg-espresso text-cream px-5 py-2.5 rounded-full hover:bg-espresso/90 transition-colors text-sm font-semibold"
+          >
+            Join Waitlist
+          </button>
+        </nav>
+      </header>
+
       {/* Sticky CTA */}
       <div className={`fixed bottom-0 left-0 right-0 p-4 bg-white/90 backdrop-blur-md border-t border-espresso/10 transform transition-transform duration-300 z-50 flex justify-center ${isScrolled ? 'translate-y-0' : 'translate-y-full'}`}>
         <button 
@@ -53,41 +80,83 @@ export default function App() {
       </div>
 
       {/* Hero Section */}
-      <section className="relative pt-20 pb-24 px-6 lg:pt-32 lg:pb-40 overflow-hidden">
+      <section className="relative pt-32 pb-24 px-6 lg:pt-48 lg:pb-40 overflow-hidden">
         {/* Floating Elements for Kids Cool Factor */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+          {/* Teal Palette */}
           <motion.div 
             animate={{ y: [0, -30, 0], rotate: [0, 15, 0] }} 
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-20 left-[10%] text-teal/20"
+            className="absolute top-[20%] left-[15%] text-teal/20"
           >
-            <Palette size={120} />
+            <Palette size={100} />
           </motion.div>
+
+          {/* Gold Sparkle */}
           <motion.div 
             animate={{ y: [0, 40, 0], rotate: [0, -20, 0] }} 
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="absolute top-40 right-[10%] text-mustard/20"
+            className="absolute top-[25%] right-[15%] text-mustard/20"
           >
-            <Sparkles size={100} />
+            <Sparkles size={80} />
           </motion.div>
+
+          {/* Brown Coffee Cup */}
           <motion.div 
-            animate={{ y: [0, -20, 0], rotate: [0, 10, 0] }} 
+            animate={{ y: [0, -25, 0], rotate: [0, -10, 0] }} 
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-            className="absolute bottom-10 left-[20%] text-espresso/10"
+            className="absolute top-[45%] left-[10%] text-espresso/30"
           >
-            <Coffee size={80} />
+            <Coffee size={90} />
+          </motion.div>
+
+          {/* Large Pastel Pink Ice Cream */}
+          <motion.div 
+            animate={{ y: [0, 35, 0], rotate: [0, 20, 0] }} 
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+            className="absolute top-[40%] right-[10%] text-pastel-pink/50"
+          >
+            <IceCream size={140} />
+          </motion.div>
+
+          {/* Pastel Blue Sparkle */}
+          <motion.div 
+            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }} 
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 4 }}
+            className="absolute top-[15%] right-[35%] text-pastel-blue/40"
+          >
+            <Sparkles size={60} />
           </motion.div>
         </div>
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="inline-block mb-4 px-4 py-1.5 rounded-full bg-mustard/20 text-espresso text-sm font-medium tracking-wide uppercase">
+        <div className="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
+          <div className="inline-block mb-8 px-4 py-1.5 rounded-full bg-mustard/20 text-espresso text-sm font-medium tracking-wide uppercase">
             Coming Soon to Aiken, SC
           </div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="mb-8 relative"
+          >
+            <div className="w-48 h-48 md:w-64 md:h-64 bg-white rounded-full p-2 shadow-2xl border-4 border-espresso/5 flex items-center justify-center overflow-hidden">
+              <img src="/logo.png" alt="Craft & Cream Logo" className="w-full h-full object-contain" />
+            </div>
+            {/* Decorative sparkles around the logo */}
+            <motion.div 
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="absolute -inset-4 border-2 border-dashed border-teal/20 rounded-full pointer-events-none"
+            ></motion.div>
+          </motion.div>
+
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-espresso">
-            Sip. Create.<br className="hidden md:block" /> <span className="text-teal">No Cleanup Required.</span>
+            Where Imagination<br />
+            <span className="text-teal">Meets a Treat.</span>
           </h1>
           <p className="text-lg md:text-xl text-slate mb-10 max-w-2xl mx-auto leading-relaxed">
-            Aiken’s first premium process-art studio for kids and specialty coffee sanctuary for parents. We handle the mess; you drink your coffee while it's still hot.
+            Welcome to Aiken's favorite family hangout. A cozy space where kids dive into art and parents find a moment of peace. Here, we celebrate messy hands, big smiles, and the perfect cup of coffee.
           </p>
           
           <div className="flex flex-col items-center gap-4">
@@ -131,22 +200,23 @@ export default function App() {
               <div className="w-16 h-16 rounded-2xl bg-mustard/20 flex items-center justify-center mb-6 text-mustard">
                 <Palette className="w-8 h-8" />
               </div>
-              <h3 className="text-2xl font-semibold mb-4 text-espresso">The Craft <span className="text-slate text-lg font-normal block mt-1">(For Them)</span></h3>
+              <h3 className="text-2xl font-semibold mb-4 text-espresso">The Craft <span className="text-slate text-lg font-normal block mt-1">(Be the Artist)</span></h3>
               <p className="text-slate leading-relaxed">
-                <strong className="text-espresso block mb-2">Unstructured Imagination.</strong>
-                A vibrant, durable studio where kids (ages 3-12) can paint, build, and explore with AP-certified non-toxic materials at our staff-run Paint Bar.
+                <strong className="text-espresso block mb-2">Their World to Build.</strong>
+                Kids take the lead here. They'll explore, create, and take pride in their own masterpieces using safe, fun materials at our kid-friendly Paint Bar.
               </p>
             </div>
 
             {/* Column 2 */}
             <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-espresso/10 flex items-center justify-center mb-6 text-espresso">
+              <div className="w-24 h-16 rounded-2xl bg-espresso/10 flex items-center justify-center mb-6 text-espresso gap-3">
                 <Coffee className="w-8 h-8" />
+                <IceCream className="w-8 h-8" />
               </div>
-              <h3 className="text-2xl font-semibold mb-4 text-espresso">The Cream <span className="text-slate text-lg font-normal block mt-1">(For You & Them)</span></h3>
+              <h3 className="text-2xl font-semibold mb-4 text-espresso">The Cream <span className="text-slate text-lg font-normal block mt-1">(Cozy Up)</span></h3>
               <p className="text-slate leading-relaxed">
-                <strong className="text-espresso block mb-2">Your New Sanctuary.</strong>
-                Fast Wi-Fi and premium local espresso for adults, plus delicious ice cream treats for the kids. Separated from the art floor by an acoustic glass wall, you get 100% line-of-sight supervision with 0% of the noise.
+                <strong className="text-espresso block mb-2">A Moment of Comfort.</strong>
+                Sink into a comfy chair with a warm latte while the kids enjoy a scoop of their favorite ice cream. It's the relaxing break you've been looking for, with a perfect view of the fun.
               </p>
             </div>
 
@@ -155,10 +225,10 @@ export default function App() {
               <div className="w-16 h-16 rounded-2xl bg-teal/20 flex items-center justify-center mb-6 text-teal">
                 <Sparkles className="w-8 h-8" />
               </div>
-              <h3 className="text-2xl font-semibold mb-4 text-espresso">The Catch <span className="text-slate text-lg font-normal block mt-1">(There isn't one)</span></h3>
+              <h3 className="text-2xl font-semibold mb-4 text-espresso">The Fun Part <span className="text-slate text-lg font-normal block mt-1">(Clean & Go)</span></h3>
               <p className="text-slate leading-relaxed">
-                <strong className="text-espresso block mb-2">Leave the Mess Behind.</strong>
-                When the masterpiece is done, kids drop their smocks at our "Clean & Go" wash stations. You walk to the car with a happy kid and a clean kitchen at home.
+                <strong className="text-espresso block mb-2">Growing Together.</strong>
+                We believe in the power of "I did it myself!" Kids love the responsibility of tidying up their own creative space at our stations, leaving you with nothing but happy memories.
               </p>
             </div>
 
@@ -170,9 +240,9 @@ export default function App() {
       <section className="py-24 px-6 bg-espresso text-cream relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px' }}></div>
         <div className="max-w-3xl mx-auto text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">Become a Founding Family.</h2>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 italic">Where Imagination Meets a Treat.</h2>
           <p className="text-lg md:text-xl text-cream/80 mb-10 leading-relaxed">
-            We will be releasing a strictly limited number of Monthly Memberships before our grand opening in the Aiken area. Members receive unlimited messy play, exclusive homeschool co-op hours, and premium cafe discounts.
+            We're building a community of families who love art and good coffee as much as we do. Join the Craft & Cream family today and be the first to know when we open.
           </p>
           <button 
             onClick={scrollToForm}
@@ -223,6 +293,18 @@ export default function App() {
               </div>
 
               <div>
+                <label htmlFor="phone" className="block text-sm font-medium text-espresso mb-2">Phone Number</label>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  name="phone" 
+                  required 
+                  className="w-full px-4 py-3 rounded-xl border border-slate/20 focus:border-teal focus:ring-2 focus:ring-teal/20 outline-none transition-all bg-cream/50"
+                  placeholder="(123) 456-7890"
+                />
+              </div>
+
+              <div>
                 <label className="block text-sm font-medium text-espresso mb-3">I am mostly interested in:</label>
                 <div className="space-y-3">
                   <label className="flex items-center p-3 border border-slate/20 rounded-xl cursor-pointer hover:bg-cream/50 transition-colors">
@@ -238,6 +320,19 @@ export default function App() {
                     <span className="ml-3 text-slate">Moms Group Meetups</span>
                   </label>
                 </div>
+              </div>
+
+              <div className="flex items-start gap-3 pt-2">
+                <input 
+                  type="checkbox" 
+                  id="agreement" 
+                  name="agreement" 
+                  required 
+                  className="mt-1 w-5 h-5 text-teal border-slate/30 rounded focus:ring-teal"
+                />
+                <label htmlFor="agreement" className="text-sm text-slate leading-relaxed cursor-pointer">
+                  I agree to be contacted via email or phone about Craft & Cream updates. By joining, you agree to our <a href="#" className="text-teal hover:underline">Privacy Policy</a>.
+                </label>
               </div>
 
               <button 
