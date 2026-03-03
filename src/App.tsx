@@ -127,6 +127,15 @@ export default function App() {
           >
             <Sparkles size={60} />
           </motion.div>
+
+          {/* Large Kids Octopus Drawing */}
+          <motion.div 
+            animate={{ y: [0, -40, 0], rotate: [0, 15, 0] }} 
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+            className="absolute top-[75%] left-[2%] md:left-[5%] w-48 h-48 md:w-64 md:h-64 opacity-60"
+          >
+            <img src="/octopus.svg" alt="Kids drawing of an octopus" className="w-full h-full object-contain" onError={(e) => e.currentTarget.style.display = 'none'} />
+          </motion.div>
         </div>
 
         <div className="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
