@@ -6,8 +6,10 @@
 import React, { useState, useEffect } from 'react';
 import { Palette, Coffee, Sparkles, Instagram, ArrowRight, IceCream } from 'lucide-react';
 import { motion } from 'motion/react';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import PrivacyPolicy from './components/PrivacyPolicy';
 
-export default function App() {
+function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -80,64 +82,7 @@ export default function App() {
       </div>
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-24 px-6 lg:pt-48 lg:pb-40 overflow-hidden">
-        {/* Floating Elements for Kids Cool Factor */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-          {/* Teal Palette */}
-          <motion.div 
-            animate={{ y: [0, -30, 0], rotate: [0, 15, 0] }} 
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-[20%] left-[15%] text-teal/20"
-          >
-            <Palette size={100} />
-          </motion.div>
-
-          {/* Gold Sparkle */}
-          <motion.div 
-            animate={{ y: [0, 40, 0], rotate: [0, -20, 0] }} 
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="absolute top-[25%] right-[15%] text-mustard/20"
-          >
-            <Sparkles size={80} />
-          </motion.div>
-
-          {/* Brown Coffee Cup */}
-          <motion.div 
-            animate={{ y: [0, -25, 0], rotate: [0, -10, 0] }} 
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-            className="absolute top-[45%] left-[10%] text-espresso/30"
-          >
-            <Coffee size={90} />
-          </motion.div>
-
-          {/* Large Pastel Pink Ice Cream */}
-          <motion.div 
-            animate={{ y: [0, 35, 0], rotate: [0, 20, 0] }} 
-            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-            className="absolute top-[40%] right-[10%] text-pastel-pink/50"
-          >
-            <IceCream size={140} />
-          </motion.div>
-
-          {/* Pastel Blue Sparkle */}
-          <motion.div 
-            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }} 
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 4 }}
-            className="absolute top-[15%] right-[35%] text-pastel-blue/40"
-          >
-            <Sparkles size={60} />
-          </motion.div>
-
-          {/* Large Kids Octopus Drawing */}
-          <motion.div 
-            animate={{ y: [0, -40, 0], rotate: [0, 15, 0] }} 
-            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-            className="absolute top-[75%] left-[2%] md:left-[5%] w-48 h-48 md:w-64 md:h-64 opacity-60"
-          >
-            <img src="/octopus.svg" alt="Kids drawing of an octopus" className="w-full h-full object-contain" onError={(e) => e.currentTarget.style.display = 'none'} />
-          </motion.div>
-        </div>
-
+      <section className="relative pt-32 pb-24 px-6 lg:pt-48 lg:pb-32 overflow-hidden">
         <div className="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
           <div className="inline-block mb-8 px-4 py-1.5 rounded-full bg-mustard/20 text-espresso text-sm font-medium tracking-wide uppercase">
             Coming Soon to Aiken, SC
@@ -186,18 +131,16 @@ export default function App() {
         <div className="absolute top-0 right-0 translate-x-1/3 -translate-y-1/4 w-[500px] h-[500px] bg-teal/10 rounded-full blur-3xl -z-10"></div>
       </section>
 
-      {/* Image Break / Placeholder */}
-      <section className="px-6 max-w-6xl mx-auto -mt-10 mb-24 relative z-20">
-        <div className="aspect-[16/9] md:aspect-[21/9] rounded-3xl overflow-hidden shadow-2xl relative border-4 border-white">
-          <img 
-            src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=1920&auto=format&fit=crop" 
-            alt="Coffee and Art Supplies on a Table" 
-            className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
-          />
-          <div className="absolute inset-0 bg-gradient-to-tr from-teal/20 to-mustard/20 mix-blend-overlay"></div>
-        </div>
-      </section>
+      {/* Octopus Divider */}
+      <div className="flex justify-center -my-12 relative z-20">
+        <motion.div 
+          animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }} 
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="w-32 h-32 md:w-48 md:h-48"
+        >
+          <img src="/octopus.svg" alt="" className="w-full h-full object-contain" />
+        </motion.div>
+      </div>
 
       {/* Core Sales Pitch */}
       <section className="py-20 px-6 bg-white">
@@ -245,7 +188,16 @@ export default function App() {
         </div>
       </section>
 
-      {/* Founding Family Teaser */}
+      {/* Paintbrush Divider */}
+      <div className="flex justify-center -my-16 md:-my-24 relative z-20">
+        <motion.div 
+          animate={{ x: [-5, 5, -5], rotate: [90, 85, 95] }} 
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="w-32 h-32 md:w-48 md:h-48"
+        >
+          <img src="/paintbrush.svg" alt="" className="w-full h-full object-contain" />
+        </motion.div>
+      </div>
       <section className="py-24 px-6 bg-espresso text-cream relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px' }}></div>
         <div className="max-w-3xl mx-auto text-center relative z-10">
@@ -262,7 +214,17 @@ export default function App() {
         </div>
       </section>
 
-      {/* Footer & Lead Capture */}
+      {/* Ice Cream Divider */}
+      <div className="flex justify-center -my-18 md:-my-24 relative z-20">
+        <motion.div 
+          animate={{ y: [0, 8, 0] }} 
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          className="w-36 h-36 md:w-48 md:h-48"
+        >
+          <img src="/icecream.svg" alt="" className="w-full h-full object-contain" />
+        </motion.div>
+      </div>
+
       <section id="waitlist-form" className="py-24 px-6 bg-cream">
         <div className="max-w-xl mx-auto">
           <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-espresso/5">
@@ -340,7 +302,7 @@ export default function App() {
                   className="mt-1 w-5 h-5 text-teal border-slate/30 rounded focus:ring-teal"
                 />
                 <label htmlFor="agreement" className="text-sm text-slate leading-relaxed cursor-pointer">
-                  I agree to be contacted via email or phone about Craft & Cream updates. By joining, you agree to our <a href="#" className="text-teal hover:underline">Privacy Policy</a>.
+                  By checking this box, you agree to receive recurring automated marketing and informational text messages (e.g., SMS and MMS) from Craft & Cream at the phone number provided. Consent is not a condition of any purchase. Message and data rates may apply. Message frequency varies. Reply HELP for help and STOP to cancel. View our <Link to="/privacy" className="text-teal hover:underline">Privacy Policy</Link>.
                 </label>
               </div>
 
@@ -353,11 +315,45 @@ export default function App() {
             </form>
           </div>
 
-          <div className="mt-16 text-center">
-            <a href="#" className="inline-flex items-center justify-center gap-2 text-espresso hover:text-teal transition-colors font-medium mb-8">
+          {/* Coffee Divider */}
+          <div className="flex justify-center mt-12 -mb-6 relative z-20">
+            <div className="relative">
+              {/* Steam SVG Animation */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ 
+                  y: [-5, -15, -5], 
+                  opacity: [0.6, 1, 0.6],
+                  x: [-2, 2, -2]
+                }}
+                transition={{ 
+                  duration: 4, 
+                  repeat: Infinity, 
+                  ease: "easeInOut" 
+                }}
+                className="absolute -top-10 left-1/2 -translate-x-1/2 w-16 h-16 md:w-20 md:h-20 pointer-events-none"
+              >
+                <img src="/steam.svg" alt="" className="w-full h-full object-contain" />
+              </motion.div>
+              
+              <motion.div 
+                animate={{ y: [0, -8, 0] }} 
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="w-24 h-24 md:w-32 md:h-32"
+              >
+                <img src="/coffee.svg" alt="" className="w-full h-full object-contain" />
+              </motion.div>
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <a href="https://instagram.com/CraftAndCreamAiken" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 text-espresso hover:text-teal transition-colors font-medium mb-8">
               <Instagram className="w-5 h-5" />
               Follow our build-out journey on Instagram: @CraftAndCreamAiken
             </a>
+            <div className="flex justify-center gap-6 mb-4">
+              <Link to="/privacy" className="text-sm text-slate hover:text-teal transition-colors underline underline-offset-4">Privacy Policy</Link>
+            </div>
             <p className="text-sm text-slate">
               &copy; 2026 Craft & Cream. Serving the Greater Aiken, SC Area.
             </p>
@@ -365,5 +361,16 @@ export default function App() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/privacy" element={<PrivacyPolicy />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
