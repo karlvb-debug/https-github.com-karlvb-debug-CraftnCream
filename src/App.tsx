@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { Palette, Coffee, Sparkles, Instagram, ArrowRight, IceCream } from 'lucide-react';
+import { Palette, Coffee, Sparkles, ArrowRight, IceCream } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import PrivacyPolicy from './components/PrivacyPolicy';
@@ -212,11 +212,11 @@ function Home() {
       </section>
 
       {/* Ice Cream Divider */}
-      <div className="flex justify-center -my-18 md:-my-24 relative z-20">
+      <div className="flex justify-center -my-14 md:-my-18 relative z-20">
         <motion.div 
           animate={{ y: [0, 8, 0] }} 
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="w-36 h-36 md:w-48 md:h-48"
+          className="w-28 h-28 md:w-36 md:h-36"
         >
           <img src="/icecream.svg" alt="" className="w-full h-full object-contain" />
         </motion.div>
@@ -344,10 +344,6 @@ function Home() {
           </div>
 
           <div className="mt-8 text-center">
-            <a href="https://instagram.com/CraftAndCreamAiken" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 text-espresso hover:text-teal transition-colors font-medium mb-8">
-              <Instagram className="w-5 h-5" />
-              Follow our build-out journey on Instagram: @CraftAndCreamAiken
-            </a>
             <div className="flex justify-center gap-6 mb-4">
               <Link to="/privacy" className="text-sm text-slate hover:text-teal transition-colors underline underline-offset-4">Privacy Policy</Link>
             </div>
