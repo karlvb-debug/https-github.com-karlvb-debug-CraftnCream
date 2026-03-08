@@ -31,10 +31,7 @@ function Home() {
         <div className="flex items-center gap-3 text-espresso font-bold text-2xl md:text-3xl tracking-tight">
           <div className="w-12 h-12 md:w-16 md:h-16 bg-white rounded-full p-1 shadow-sm border border-espresso/5 flex items-center justify-center overflow-hidden">
             {/* When you have the logo.png file, place it in the public folder */}
-            <img src="/logo.png" alt="Craft & Cream Logo" className="w-full h-full object-contain" onError={(e) => {
-              e.currentTarget.style.display = 'none';
-              e.currentTarget.parentElement!.innerHTML = '<div class="text-teal"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette w-8 h-8"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.32 2.26-.88.56-.56.74-1.34.74-2.12 0-1.1-.9-2-2-2-1.1 0-2-.9-2-2V8c0-3.3 2.7-6 6-6 1.1 0 2 .9 2 2v1.2c0 .8.6 1.3 1.3 1.3.8 0 1.2-.5 1.2-1.2V8c0-3.3-2.7-6-6-6z"/></svg></div>';
-            }} />
+            <img src="/craftncream_logo.svg" alt="Craft & Cream Logo" className="w-full h-full object-contain" />
           </div>
           <span className="hidden sm:inline">Craft & Cream</span>
         </div>
@@ -95,7 +92,7 @@ function Home() {
             className="mb-8 relative"
           >
             <div className="w-48 h-48 md:w-64 md:h-64 bg-white rounded-full p-2 shadow-2xl border-4 border-espresso/5 flex items-center justify-center overflow-hidden">
-              <img src="/logo.png" alt="Craft & Cream Logo" className="w-full h-full object-contain" />
+              <img src="/craftncream_logo.svg" alt="Craft & Cream Logo" className="w-full h-full object-contain" />
             </div>
             {/* Decorative sparkles around the logo */}
             <motion.div 
@@ -318,6 +315,14 @@ function Home() {
           {/* Coffee Divider */}
           <div className="flex justify-center mt-12 -mb-6 relative z-20">
             <div className="relative">
+              <motion.div 
+                animate={{ y: [0, -8, 0] }} 
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="w-24 h-24 md:w-32 md:h-32"
+              >
+                <img src="/coffee.svg" alt="" className="w-full h-full object-contain" />
+              </motion.div>
+
               {/* Steam SVG Animation */}
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -331,17 +336,9 @@ function Home() {
                   repeat: Infinity, 
                   ease: "easeInOut" 
                 }}
-                className="absolute -top-10 left-1/2 -translate-x-1/2 w-16 h-16 md:w-20 md:h-20 pointer-events-none"
+                className="absolute -top-10 left-1/2 -translate-x-1/2 w-16 h-16 md:w-20 md:h-20 pointer-events-none z-30"
               >
                 <img src="/steam.svg" alt="" className="w-full h-full object-contain" />
-              </motion.div>
-              
-              <motion.div 
-                animate={{ y: [0, -8, 0] }} 
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="w-24 h-24 md:w-32 md:h-32"
-              >
-                <img src="/coffee.svg" alt="" className="w-full h-full object-contain" />
               </motion.div>
             </div>
           </div>
