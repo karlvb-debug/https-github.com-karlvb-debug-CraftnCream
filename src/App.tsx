@@ -8,9 +8,14 @@ import { Palette, Coffee, Sparkles, ArrowRight, IceCream } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import PrivacyPolicy from './components/PrivacyPolicy';
+import TextMessageTerms from './components/TextMessageTerms';
+
+/** Craft & Cream's sign-up form in Sendelion (Forms → Share → Embed). */
+const SIGNUP_FORM_URL = 'https://www.sendelion.com/f/a6dz4zfzhbeu';
 
 function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [formInView, setFormInView] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +23,15 @@ function Home() {
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // The sticky "Join" bar would cover the sign-up form, so it hides while the form is on screen.
+  useEffect(() => {
+    const form = document.getElementById('waitlist-form');
+    if (!form) return;
+    const observer = new IntersectionObserver(([entry]) => setFormInView(entry.isIntersecting), { threshold: 0.1 });
+    observer.observe(form);
+    return () => observer.disconnect();
   }, []);
 
   const scrollToForm = () => {
@@ -51,7 +65,7 @@ function Home() {
       </header>
 
       {/* Sticky CTA */}
-      <div className={`fixed bottom-0 left-0 right-0 p-4 bg-white/90 backdrop-blur-md border-t border-espresso/10 transform transition-transform duration-300 z-50 flex justify-center ${isScrolled ? 'translate-y-0' : 'translate-y-full'}`}>
+      <div className={`fixed bottom-0 left-0 right-0 p-4 bg-white/90 backdrop-blur-md border-t border-espresso/10 transform transition-transform duration-300 z-50 flex justify-center ${isScrolled && !formInView ? 'translate-y-0' : 'translate-y-full'}`}>
         <button 
           onClick={scrollToForm}
           className="w-full max-w-md bg-teal hover:bg-teal/90 text-espresso font-semibold py-3 px-6 rounded-full shadow-lg transition-colors flex items-center justify-center gap-2"
@@ -224,92 +238,21 @@ function Home() {
 
       <section id="waitlist-form" className="py-24 px-6 bg-cream">
         <div className="max-w-xl mx-auto">
-          <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-espresso/5">
+          <div>
             <div className="text-center mb-8">
               <h2 className="text-3xl font-bold text-espresso mb-3">Join the Waitlist</h2>
               <p className="text-slate">Be the first to know when we open our doors.</p>
             </div>
 
-            <form action="https://api.web3forms.com/submit" method="POST" className="space-y-6">
-              {/* Replace with actual Web3Forms access key */}
-              <input type="hidden" name="access_key" value="594bb9b4-3d50-45fc-a0e6-cc336f664b84" />
-              <input type="hidden" name="subject" value="New Waitlist Signup for Craft & Cream" />
-              <input type="hidden" name="redirect" value="https://web3forms.com/success" />
-              
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-espresso mb-2">Full Name</label>
-                <input 
-                  type="text" 
-                  id="name" 
-                  name="name" 
-                  required 
-                  className="w-full px-4 py-3 rounded-xl border border-slate/20 focus:border-teal focus:ring-2 focus:ring-teal/20 outline-none transition-all bg-cream/50"
-                  placeholder="Jane Doe"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-espresso mb-2">Email Address</label>
-                <input 
-                  type="email" 
-                  id="email" 
-                  name="email" 
-                  required 
-                  className="w-full px-4 py-3 rounded-xl border border-slate/20 focus:border-teal focus:ring-2 focus:ring-teal/20 outline-none transition-all bg-cream/50"
-                  placeholder="jane@example.com"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-espresso mb-2">Phone Number</label>
-                <input 
-                  type="tel" 
-                  id="phone" 
-                  name="phone" 
-                  required 
-                  className="w-full px-4 py-3 rounded-xl border border-slate/20 focus:border-teal focus:ring-2 focus:ring-teal/20 outline-none transition-all bg-cream/50"
-                  placeholder="(123) 456-7890"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-espresso mb-3">I am mostly interested in:</label>
-                <div className="space-y-3">
-                  <label className="flex items-center p-3 border border-slate/20 rounded-xl cursor-pointer hover:bg-cream/50 transition-colors">
-                    <input type="radio" name="interest" value="Casual Weekend Walk-ins" required className="w-5 h-5 text-teal border-slate/30 focus:ring-teal" />
-                    <span className="ml-3 text-slate">Casual Weekend Walk-ins</span>
-                  </label>
-                  <label className="flex items-center p-3 border border-slate/20 rounded-xl cursor-pointer hover:bg-cream/50 transition-colors">
-                    <input type="radio" name="interest" value="Homeschool/Weekday Activities" className="w-5 h-5 text-teal border-slate/30 focus:ring-teal" />
-                    <span className="ml-3 text-slate">Homeschool/Weekday Activities</span>
-                  </label>
-                  <label className="flex items-center p-3 border border-slate/20 rounded-xl cursor-pointer hover:bg-cream/50 transition-colors">
-                    <input type="radio" name="interest" value="Moms Group Meetups" className="w-5 h-5 text-teal border-slate/30 focus:ring-teal" />
-                    <span className="ml-3 text-slate">Moms Group Meetups</span>
-                  </label>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 pt-2">
-                <input 
-                  type="checkbox" 
-                  id="agreement" 
-                  name="agreement" 
-                  required 
-                  className="mt-1 w-5 h-5 text-teal border-slate/30 rounded focus:ring-teal"
-                />
-                <label htmlFor="agreement" className="text-sm text-slate leading-relaxed cursor-pointer">
-                  By checking this box, you agree to receive recurring automated marketing and informational text messages (e.g., SMS and MMS) from Craft & Cream at the phone number provided. Consent is not a condition of any purchase. Message and data rates may apply. Message frequency varies. Reply HELP for help and STOP to cancel. View our <Link to="/privacy" className="text-teal hover:underline">Privacy Policy</Link>.
-                </label>
-              </div>
-
-              <button 
-                type="submit" 
-                className="w-full bg-espresso hover:bg-espresso/90 text-white font-semibold text-lg py-4 rounded-xl shadow-md transition-colors mt-4"
-              >
-                Secure My Spot
-              </button>
-            </form>
+            {/* Sign-ups go straight into Craft & Cream's Sendelion account, with a record of what each person agreed to. */}
+            <iframe
+              src={SIGNUP_FORM_URL}
+              title="Join the Craft & Cream waitlist"
+              className="block w-full h-[940px] sm:h-[760px] rounded-2xl border-0 bg-[#f6f7f3]"
+            />
+            <p className="mt-6 text-center text-sm text-slate leading-relaxed">
+              Texting is optional. Read our <Link to="/terms" className="text-espresso underline underline-offset-4 hover:text-teal">Text Message Terms</Link> and <Link to="/privacy" className="text-espresso underline underline-offset-4 hover:text-teal">Privacy Policy</Link>.
+            </p>
           </div>
 
           {/* Coffee Divider */}
@@ -346,6 +289,7 @@ function Home() {
           <div className="mt-8 text-center">
             <div className="flex justify-center gap-6 mb-4">
               <Link to="/privacy" className="text-sm text-slate hover:text-teal transition-colors underline underline-offset-4">Privacy Policy</Link>
+              <Link to="/terms" className="text-sm text-slate hover:text-teal transition-colors underline underline-offset-4">Text Message Terms</Link>
             </div>
             <p className="text-sm text-slate">
               &copy; 2026 Craft & Cream. Serving the Greater Aiken, SC Area.
@@ -363,6 +307,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<TextMessageTerms />} />
       </Routes>
     </BrowserRouter>
   );

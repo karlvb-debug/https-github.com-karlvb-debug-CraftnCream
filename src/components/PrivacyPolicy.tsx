@@ -28,7 +28,7 @@ const PrivacyPolicy: React.FC = () => {
         >
           <h1 className="text-4xl md:text-6xl font-bold mb-8 tracking-tight">Privacy Policy</h1>
           <p className="text-lg text-slate mb-12 leading-relaxed">
-            Last Updated: March 7, 2026
+            Last Updated: December 21, 2026
           </p>
 
           <div className="space-y-12">
@@ -43,15 +43,15 @@ const PrivacyPolicy: React.FC = () => {
               </p>
             </section>
 
-            {/* 10DLC / SMS Marketing Section - CRITICAL FOR COMPLIANCE */}
+            {/* Text messages: what carriers check during 10DLC review */}
             <section className="bg-white p-8 rounded-3xl border border-espresso/5 shadow-sm">
               <div className="flex items-center gap-3 mb-4">
                 <MessageSquare className="text-teal" size={28} />
-                <h2 className="text-2xl font-bold">SMS Marketing & 10DLC Compliance</h2>
+                <h2 className="text-2xl font-bold">Text Messages (SMS)</h2>
               </div>
               <div className="space-y-4 text-slate leading-relaxed">
                 <p>
-                  By providing your phone number and opting in to receive text messages from Craft & Cream, you consent to receive recurring marketing and informational text messages (e.g., SMS and MMS).
+                  If you tick the texting box on our sign-up form, you agree to receive recurring marketing text messages (news, offers and event updates) from Craft & Cream at the mobile number you give us. Texting is optional, and agreeing isn't a condition of any purchase.
                 </p>
                 <div className="bg-cream/50 p-4 rounded-xl border-l-4 border-teal">
                   <p className="font-semibold text-espresso mb-2">Data Privacy Guarantee:</p>
@@ -60,11 +60,14 @@ const PrivacyPolicy: React.FC = () => {
                   </p>
                 </div>
                 <ul className="list-disc pl-6 space-y-2">
-                  <li><strong>Opt-In:</strong> You can opt-in to our SMS service by signing up on our website or at our physical location.</li>
-                  <li><strong>Opt-Out:</strong> You can cancel the SMS service at any time. Just text "STOP" to our shortcode or longcode. After you send the SMS message "STOP" to us, we will send you an SMS message to confirm that you have been unsubscribed.</li>
-                  <li><strong>Help:</strong> If you are experiencing issues with the messaging program you can reply with the keyword HELP for more assistance.</li>
+                  <li><strong>Opt-In:</strong> You can opt in by ticking the optional texting box on the sign-up form on our website. We send one text to confirm.</li>
+                  <li><strong>Opt-Out:</strong> You can opt out at any time by replying STOP to any of our texts. We will send one text to confirm that you have been unsubscribed, and then no more.</li>
+                  <li><strong>Help:</strong> Reply HELP to any of our texts, or email hello@craftandcream.com.</li>
                   <li><strong>Frequency:</strong> Message frequency varies. Message and data rates may apply.</li>
                 </ul>
+                <p>
+                  Full details are in our <Link to="/terms" className="text-teal hover:underline">Text Message Terms</Link>.
+                </p>
               </div>
             </section>
 
